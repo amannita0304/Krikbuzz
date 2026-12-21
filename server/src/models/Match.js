@@ -52,7 +52,12 @@ const matchSchema = new mongoose.Schema(
         legalBalls: {
             type: Number,
             default: 0
-        }
+        },
+
+      lastSeq: {
+    type: Number,
+    default: 0
+},
     },
     {
         timestamps: true
