@@ -2,6 +2,10 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import authRoutes from "./routes/authRoutes.js";
+import matchRoutes from "./routes/matchRoutes.js";
+
+
 
 const app = express();
 
@@ -27,11 +31,16 @@ app.get("/api/health", (req, res) => {
     });
 });
 
+// Match routes
+app.use("/api/matches", matchRoutes);
+app.use("/api/auth", authRoutes);
+
 // Handle unknown routes
 app.use((req, res) => {
     res.status(404).json({
         message: "Route not found"
     });
 });
+
 
 export default app;
